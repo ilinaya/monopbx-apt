@@ -26,32 +26,6 @@ Description: MonoPbx business phone system (Docker Compose bundle)
 
 Package: monopbx
 Architecture: all
-Version: 1.0.0~edge.20261120021735.33f9626
-Priority: optional
-Section: comm
-Maintainer: MonoPbx <apt@monopbx.invalid>
-Installed-Size: 280
-Depends: bash (>= 5), ca-certificates, curl, gnupg, iproute2, tar, gzip, coreutils, sed, gawk | mawk, procps,
- docker.io (>= 24) | docker-ce (>= 5:24), docker-compose-v2 (>= 2.24) | docker-compose-plugin (>= 2.24)
-Suggests: ufw
-Filename: pool/main/m/monopbx/monopbx_1.0.0~edge.20261120021735.33f9626_all.deb
-Size: 186968
-MD5sum: a86e9c3e438617aa19b1bfe469d61867
-SHA1: 50e39f9600b3a0c903f3ce8132554bc401a0b8e1
-SHA256: ec1caaa9333b0dd2d64236382553af118df9f51b211a9cdb935df6422dcdcd99
-SHA512: b18fca138ecb6081cba0be50524475efa637fd3d840d11e89405d69f255720fee59dd396a57fc93b294c336ef113a70fcdf87f4e4551be3be522eee22eac9e3f
-Homepage: https://github.com/ilinaya/monopbx-apt
-Description: MonoPbx business phone system (Docker Compose bundle)
- MonoPbx PBX, web console and softphone, run as Docker containers under
- systemd (monopbx.service). After installing, run
-   sudo monopbx setup --domain pbx.example.com --email admin@example.com
- to generate the secrets, get a Let's Encrypt certificate (Caddy), start
- the stack and print the first-administrator setup link.
- .
- Images: ghcr.io/ilinaya/monopbx@sha256:9b148c856ce89b02588182a90a8b65ed1777f7ee51a162ae9ead51b39d90bfdc ghcr.io/ilinaya/monopbx-media@sha256:c820ef22cff1503e6f46bd782ccc37138646d03f0adb767be91d8074eb8237be ghcr.io/ilinaya/monopbx-rtpengine@sha256:c4ec8118afd14737a09a5c51ada698c9b5003546f90da7718f1ce74b148b368d ghcr.io/ilinaya/monopbx-updater@sha256:304648ff4d96e1d5e6ca92d12027aae6716e66024d4721c2c571f70a5e1a8515
-
-Package: monopbx
-Architecture: all
 Version: 1.0.0~edge.20261121015022.0e64a05
 Priority: optional
 Section: comm
@@ -543,4 +517,30 @@ Description: MonoPbx business phone system (Docker Compose bundle)
  the stack and print the first-administrator setup link.
  .
  Images: ghcr.io/ilinaya/monopbx@sha256:b9c07d859ee924bef05425ced5792a46a622b2b42305950c573b27b19f2151ca ghcr.io/ilinaya/monopbx-media@sha256:38fa4755ea4b722a79a5abe0d6ecb915dda6b063df5323e19ce9dcc0215dfd12 ghcr.io/ilinaya/monopbx-rtpengine@sha256:a563268efdea5f99725f82ff379ab546f8b355ffb8d05eef7ea1c60ce550bb6b ghcr.io/ilinaya/monopbx-updater@sha256:531335805a6fd6f71ad63d0f8dc6ac2357d4b0bbeee7dd888ef70536c1664dda
+
+Package: monopbx
+Architecture: all
+Version: 1.1.9~edge.20261207102710.2c28295
+Priority: optional
+Section: comm
+Maintainer: MonoPbx <apt@monopbx.invalid>
+Installed-Size: 288
+Depends: bash (>= 5), ca-certificates, curl, gnupg, iproute2, tar, gzip, coreutils, sed, gawk | mawk, procps,
+ docker.io (>= 24) | docker-ce (>= 5:24), docker-compose-v2 (>= 2.24) | docker-compose-plugin (>= 2.24)
+Suggests: ufw
+Filename: pool/main/m/monopbx/monopbx_1.1.9~edge.20261207102710.2c28295_all.deb
+Size: 192132
+MD5sum: 67cc84c79e437b544f14a62fba85ff67
+SHA1: 5bf4fa73ca8dbf1d20ee27fd3762317d1cfdb9bb
+SHA256: 8c422a795477d309ea81ed12e391bc2f3287e038a32c37cc779e698f5558b7a2
+SHA512: 550c6e1f6f40b829a06fc55b618c3c66846e72f7ee417c1ad5f6483ad481cab85c67fb367d0b92eddf03090f262cdb075406ba20198a120ef9ef96dc4d3320f8
+Homepage: https://github.com/ilinaya/monopbx-apt
+Description: MonoPbx business phone system (Docker Compose bundle)
+ MonoPbx PBX, web console and softphone, run as Docker containers under
+ systemd (monopbx.service). After installing, run
+   sudo monopbx setup --domain pbx.example.com --email admin@example.com
+ to generate the secrets, get a Let's Encrypt certificate (Caddy), start
+ the stack and print the first-administrator setup link.
+ .
+ Images: ghcr.io/ilinaya/monopbx@sha256:9754d3b9ebf5642cd9c5f7305a9289c2974f15d304c6f37a755d9a2f06f87079 ghcr.io/ilinaya/monopbx-media@sha256:940cfcf17ee1baff88d7ab9d6a4b5a8f9ad1dd83d9b135aeb071135f4269c0e6 ghcr.io/ilinaya/monopbx-rtpengine@sha256:7a6452a6c13c8baf755131223f8ddbd7fec668fea183d013470a1d1b7fc0a702 ghcr.io/ilinaya/monopbx-updater@sha256:92571e34dad5b233b27b15df568258a7893909ea928741538336d2db61dc9733
 
