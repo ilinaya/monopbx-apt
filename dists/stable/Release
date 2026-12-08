@@ -1,24 +1,24 @@
 Architectures: amd64
 Codename: stable
 Components: main
-Date: Mon, 07 Dec 2026 11:32:02 +0000
+Date: Tue, 08 Dec 2026 13:40:42 +0000
 Description: MonoPbx packages
 Label: MonoPbx
 Origin: MonoPbx
 Suite: stable
 MD5Sum:
- 1555bdc794d5f9a5f891a8f67ecad765             1478 Release
- be1acfa697a68a36958b3187e023a0fc            34628 main/binary-amd64/Packages
- 26b2651722d6aab9ad9c43832119269b             8334 main/binary-amd64/Packages.gz
+ 82ceab5019e84a070f791cf5f584f47d             1478 Release
+ c5860b16f00a515b0466c9773d46c475            34651 main/binary-amd64/Packages
+ 7918c6ab13f636226093f5069aa19fc6             8364 main/binary-amd64/Packages.gz
 SHA1:
- a131ee915fd006e39570c98751314441db538b15             1478 Release
- 220ca9ad264f9c8e71f95602789eb85944877d83            34628 main/binary-amd64/Packages
- 44e77de20064591b8b33457da905ca77bc5db628             8334 main/binary-amd64/Packages.gz
+ abb3a9b154c58b509f7cf3d9b6de83ea812a49a2             1478 Release
+ 313aa26f5f714d211739f1a348ce6ede20e54717            34651 main/binary-amd64/Packages
+ ec622ac68b6f64092b7ead57c6a983d506fbaa41             8364 main/binary-amd64/Packages.gz
 SHA256:
- e58177bac92c5b2c6f61247e2ec03059a5d22c538bfd819a436db92e4228f4ff             1478 Release
- 00f6acf12b0d057ffe3ce3ef8987cd9bb2d4ff1e2f50db86e3517e32746ebd09            34628 main/binary-amd64/Packages
- 7d90662b827eae492b50b7b45e9a88215972f3da5c8132352be5ee363104619a             8334 main/binary-amd64/Packages.gz
+ 569af75eecb28825ae988ce40335d1be22150f9bcc6b77fff442e01ea18d0fcf             1478 Release
+ a32278a91dbee1be1f4f0637a60be4c36271a1ba7b40b2632ecdcf9993557191            34651 main/binary-amd64/Packages
+ 2981c3cb5d362660e5be3aa2ba0c1c501d450bc4ab02e338f1716dcd51df75ae             8364 main/binary-amd64/Packages.gz
 SHA512:
- 65916eb5545617fab315571d0003d42b7bfee1d95abc77c225fdc97239d5ac7006cc429ea678b5965e7b794e775021f5b8937fa215292925e3c9c04cea6969ee             1478 Release
- 382ae23767f7bdf48ce503c2dc570a12e77e654aab628ba0828dc585f149fae825c90691801754999ac2037d7640bcc553cf6ff0b6bf45a5a0850c0688fda0b9            34628 main/binary-amd64/Packages
- 85ca565eaa8cbb981b53deb9360b8cc7dfad2c05a38953909327b31dae044ad3fac4e86cd777a015681646971b4464851049b4a4d03f63f72dccebc02f896840             8334 main/binary-amd64/Packages.gz
+ e6df78333c0d1b61d6db26810af4c98a0405a81a7a6c34386d7d52b652d20b05526e7114ebcc84d3bf4e7979f4e2034ed9542497762fc16a6ba08e05991c46d5             1478 Release
+ 306013cbade5d179f108d5ac82232ad9305d1131d5df511bcbed0abf806b7602dddf5d35a6bb3583c3abaf16c7f8c89e64f77e244d4a9861ae1a25f36567dc78            34651 main/binary-amd64/Packages
+ 9c44f2e807cfb55246f81ab82053121081e546eb94a5d07a7b6aeaa48f7ace2e849cfb0b2ef902612996431a99da3b33d761d3ee7c45ef8a8929b6b741b6f60f             8364 main/binary-amd64/Packages.gz

@@ -52,6 +52,87 @@ email_needed() { # email_needed SETUP(0|1) [setup args...]
   return 0
 }
 
+# ---- network preflight (runs before Docker and the package are installed) ------------------------------------------
+is_private_ip() {
+  local ip="$1" a b
+  IFS=. read -r a b _ _ <<<"$ip"
+  case "$a" in
+    10|127) return 0 ;;
+    192) [ "$b" = 168 ] ;;
+    172) [ "$b" -ge 16 ] && [ "$b" -le 31 ] ;;
+    169) [ "$b" = 254 ] ;;
+    100) [ "$b" -ge 64 ] && [ "$b" -le 127 ] ;;
+    *) return 1 ;;
+  esac
+}
+
+# 0 when something listens on PROTO PORT. MONOPBX_LISTEN_FILE (lines "tcp 80") replaces `ss` in tests.
+port_busy() {
+  local proto="$1" port="$2"
+  if [ -n "${MONOPBX_LISTEN_FILE:-}" ]; then grep -qx "$proto $port" "$MONOPBX_LISTEN_FILE" 2>/dev/null; return; fi
+  local flag=-ltn; [ "$proto" = udp ] && flag=-lun
+  ss -H "$flag" 2>/dev/null | awk '{print $4}' | grep -Eq "[:.]$port\$"
+}
+
+# Prints the public IPv4 address phones reach, or nothing. --public-ip wins; a public address on the interface is it;
+# behind NAT the address is looked up, then asked for on the terminal (MONOPBX_TTY overrides /dev/tty).
+find_public_ip() { # find_public_ip GIVEN LOCAL
+  local given="$1" local_ip="$2" ip="" tty="${MONOPBX_TTY:-/dev/tty}" a="" _
+  if [ -n "$given" ]; then printf '%s' "$given"; return 0; fi
+  if [ -n "$local_ip" ] && ! is_private_ip "$local_ip"; then printf '%s' "$local_ip"; return 0; fi
+  if [ -z "${MONOPBX_NO_LOOKUP:-}" ]; then
+    ip="$(curl -fsS -m 10 --proto '=https' https://checkip.amazonaws.com 2>/dev/null | tr -d '[:space:]' || true)"
+  fi
+  if [[ "$ip" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then printf '%s' "$ip"; return 0; fi
+  { exec 4<"$tty"; } 2>/dev/null || return 0
+  for _ in 1 2 3; do
+    printf 'The public IP lookup failed (behind NAT, local address %s). Public IPv4 address that phones reach: ' "$local_ip" >&2
+    IFS= read -r a <&4 || break
+    if [[ "$a" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]] && ! is_private_ip "$a"; then exec 4<&-; printf '%s' "$a"; return 0; fi
+    printf 'That is not a public IPv4 address.\n' >&2
+  done
+  exec 4<&-
+  return 0
+}
+
+# Checks that need no package: SIP and web ports free, the public address known, the name pointing at it. Stops with
+# one line saying what to do. A finished MonoPbx install keeps its own ports (the check is skipped).
+preflight_network() { # preflight_network SETUP(0|1) [setup args...]
+  local setup="$1" a prev="" domain="" given="" force=0 skipdns=0 notls=0; shift
+  [ "$setup" -eq 1 ] || return 0
+  for a in "$@"; do
+    case "$prev" in --domain) domain="$a" ;; --public-ip) given="$a" ;; esac
+    case "$a" in
+      --domain=*) domain="${a#*=}" ;; --public-ip=*) given="${a#*=}" ;;
+      --force) force=1 ;; --skip-dns-check) skipdns=1 ;; --no-tls) notls=1 ;;
+    esac
+    prev="$a"
+  done
+  if ! systemctl is-active --quiet mpbx.service 2>/dev/null; then
+    local busy="" p
+    for p in 80 443 5061; do port_busy tcp "$p" && busy="$busy $p/tcp"; done
+    port_busy tcp 5060 && busy="$busy 5060/tcp"
+    port_busy udp 5060 && busy="$busy 5060/udp"
+    [ -z "$busy" ] || { [ "$force" -eq 1 ] && printf 'WARNING: already in use:%s\n' "$busy" >&2; } || \
+      die "these ports are already in use:$busy. Another web or SIP server (Apache, nginx, Asterisk, FreePBX?) is running here. Stop it and run the same command again, or add --force to continue anyway"
+  fi
+  local local_ip pub
+  local_ip="${MONOPBX_LOCAL_IP:-$(ip -4 route get 1.1.1.1 2>/dev/null | sed -n 's/.* src \([0-9.]*\).*/\1/p' | head -n1 || true)}"
+  pub="$(find_public_ip "$given" "$local_ip")"
+  [ -n "$pub" ] || die "cannot find this server's public IP address (it is behind NAT: ${local_ip:-no address}). Run the same command again with --public-ip <the address phones reach>, for example --public-ip 203.0.113.10"
+  printf '    public address: %s\n' "$pub"
+  if [ -n "$domain" ] && [ "$notls" -eq 0 ] && [ "$skipdns" -eq 0 ]; then
+    local resolved
+    resolved="$(getent ahostsv4 "$domain" 2>/dev/null | awk '{print $1}' | sort -u | tr '\n' ' ' || true)"
+    if [ -z "$resolved" ]; then
+      die "$domain does not resolve yet. Create an A record $domain -> $pub, wait for DNS, and run the same command again (or add --skip-dns-check)"
+    elif ! grep -qw "$pub" <<<"$resolved"; then
+      die "$domain resolves to ${resolved}, not to this server ($pub). Fix the A record and run the same command again (or add --skip-dns-check)"
+    fi
+    printf '    DNS: %s -> %s\n' "$domain" "$pub"
+  fi
+}
+
 monopbx_install() {
   local setup=1 args=()
   for a in "$@"; do
@@ -85,11 +166,12 @@ monopbx_install() {
   case "$repo" in https://*) ;; *) die "MONOPBX_REPO_URL must be https://" ;; esac
 
   export DEBIAN_FRONTEND=noninteractive
-  say "Prerequisites"
+  say "[1/3] Prerequisites and checks"
   apt-get update -qq
-  apt-get install -y -qq ca-certificates curl gnupg >/dev/null
+  apt-get install -y -qq ca-certificates curl gnupg iproute2 >/dev/null
+  preflight_network "$setup" ${args[@]+"${args[@]}"}
 
-  say "MonoPbx APT repository: $repo"
+  say "[2/3] MonoPbx APT repository: $repo"
   # Global, not `local`: the EXIT trap runs after this function has returned (set -u would
   # otherwise fail with "tmp: unbound variable" and hide the real error).
   APT_TMP="$(mktemp -d)"
@@ -110,7 +192,7 @@ Architectures: amd64
 Signed-By: $KEYRING
 EOF
   apt-get update -qq
-  say "Installing monopbx (with Ubuntu's docker.io and docker-compose-v2 unless Docker is already installed)"
+  say "[3/3] Installing monopbx (with Ubuntu's docker.io and docker-compose-v2 unless Docker is already installed; a few minutes)"
   apt-get install -y -qq monopbx >/dev/null || apt-get install -y monopbx
   systemctl enable --now docker.service >/dev/null 2>&1 || true
   printf '    %s\n' "$(monopbx version | head -n1)"
@@ -119,7 +201,7 @@ EOF
     say "Installed. Set it up with: sudo monopbx setup --domain pbx.example.com --email admin@example.com"
     return 0
   fi
-  say "monopbx setup ${args[*]+"${args[*]}"}"
+  say "Setting up MonoPbx: sudo monopbx setup ${args[*]+"${args[*]}"} (safe to run again if anything stops it)"
   monopbx setup "${args[@]+"${args[@]}"}"
 }
 

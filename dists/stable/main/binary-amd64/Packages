@@ -26,32 +26,6 @@ Description: MonoPbx business phone system (Docker Compose bundle)
 
 Package: monopbx
 Architecture: all
-Version: 1.0.0~edge.20261121015022.0e64a05
-Priority: optional
-Section: comm
-Maintainer: MonoPbx <apt@monopbx.invalid>
-Installed-Size: 280
-Depends: bash (>= 5), ca-certificates, curl, gnupg, iproute2, tar, gzip, coreutils, sed, gawk | mawk, procps,
- docker.io (>= 24) | docker-ce (>= 5:24), docker-compose-v2 (>= 2.24) | docker-compose-plugin (>= 2.24)
-Suggests: ufw
-Filename: pool/main/m/monopbx/monopbx_1.0.0~edge.20261121015022.0e64a05_all.deb
-Size: 186956
-MD5sum: 901d79b505cad9212219db88c0005d3a
-SHA1: e7ec8b6ec7abba4ff24c13e8a14dfcd7c59404b6
-SHA256: 4adff8e7d54a6dcd72adafe27887a122179502fc4b6a473f19c20387855f6557
-SHA512: 118585eb194ef672b7439beafdc2e2773154bc795e2524073fb4ef936a25536192a9239bb2a4697d17ff780bc284099779ddeea7c7d6adab7987025ab788916f
-Homepage: https://github.com/ilinaya/monopbx-apt
-Description: MonoPbx business phone system (Docker Compose bundle)
- MonoPbx PBX, web console and softphone, run as Docker containers under
- systemd (monopbx.service). After installing, run
-   sudo monopbx setup --domain pbx.example.com --email admin@example.com
- to generate the secrets, get a Let's Encrypt certificate (Caddy), start
- the stack and print the first-administrator setup link.
- .
- Images: ghcr.io/ilinaya/monopbx@sha256:a5f7ac2b946f02141eee671a5346339f8e4e891a6cdf541d0b1e2e159b039d70 ghcr.io/ilinaya/monopbx-media@sha256:2cf8c084f9ba81247b6a4fe7f549f74f1cb3e8031da977e8eb2d2f66af772f1f ghcr.io/ilinaya/monopbx-rtpengine@sha256:fefd114a27f4a9be0f3fc1c38eef1b83bc04053ca0df8ba835577b3e7539da72 ghcr.io/ilinaya/monopbx-updater@sha256:95b019d0faaf52778be4cfa8162ab25047a45d7e96d3a87717c1be24380afff4
-
-Package: monopbx
-Architecture: all
 Version: 1.0.0~edge.20261121064912.93f668d
 Priority: optional
 Section: comm
@@ -335,6 +309,33 @@ Description: MonoPbx business phone system (Docker Compose bundle)
  the stack and print the first-administrator setup link.
  .
  Images: ghcr.io/ilinaya/monopbx@sha256:266c16a9599aa65267617ceefa6757255c2c5c624b157e3b0828247f13a1be80 ghcr.io/ilinaya/monopbx-media@sha256:3073a74751635ed73ec472baac469084b7b7470f057b0c5c14893b18e846a918 ghcr.io/ilinaya/monopbx-rtpengine@sha256:4816ea0f5f8b652e2cd1a7330aeabfb9e1e57bc16d0f6e758f0cb5f2a3eb3e02 ghcr.io/ilinaya/monopbx-updater@sha256:b2e6a64dd6b046ba1be332a6e3f994f496a55af4400ec59bce68125e9a7e8978
+
+Package: monopbx
+Architecture: all
+Version: 1.1.10~edge.20261208120222.21e702c
+Priority: optional
+Section: comm
+Maintainer: MonoPbx <apt@monopbx.invalid>
+Installed-Size: 300
+Depends: bash (>= 5), ca-certificates, curl, gnupg, iproute2, tar, gzip, coreutils, sed, gawk | mawk, procps,
+ docker.io (>= 24) | docker-ce (>= 5:24), docker-compose-v2 (>= 2.24) | docker-compose-plugin (>= 2.24)
+Recommends: qrencode
+Suggests: ufw
+Filename: pool/main/m/monopbx/monopbx_1.1.10~edge.20261208120222.21e702c_all.deb
+Size: 202312
+MD5sum: 14f40cecb641c2290fcdd1a7caf08170
+SHA1: 1b8c1339cdaba16682d3943f06424e3a7655db32
+SHA256: 221d49cc243e5b3be5e27e9ad7ad41bc27ac2e2fb8cdd15d0e12cd71dff71def
+SHA512: 5f052e717cda8840367e06f1e7f03a196f061d9f219f4f15c2848e74b5736f2dada94f0f29276eeb7c6c2de9e745a36fce73f4a8640290ee53b19e798f03498a
+Homepage: https://github.com/ilinaya/monopbx-apt
+Description: MonoPbx business phone system (Docker Compose bundle)
+ MonoPbx PBX, web console and softphone, run as Docker containers under
+ systemd (monopbx.service). After installing, run
+   sudo monopbx setup --domain pbx.example.com --email admin@example.com
+ to generate the secrets, get a Let's Encrypt certificate (Caddy), start
+ the stack and print the first-administrator setup link.
+ .
+ Images: ghcr.io/ilinaya/monopbx@sha256:9223698b3e1bfa99ce289d665cd78711d45e2999cda52cf32ba343cf430e5e91 ghcr.io/ilinaya/monopbx-media@sha256:c5745d29ec89daa2183434aeae040de2293bdc80b799b744b0f559ed8485577a ghcr.io/ilinaya/monopbx-rtpengine@sha256:be5da968f07321cde3d5a0ee85839979fbef9e2c960fede0aad25d5821bc87cc ghcr.io/ilinaya/monopbx-updater@sha256:c55f3e3bfa31e542e5367b2f7e9f5488e60024ebf9496f07e9c5f2ab0863c78d
 
 Package: monopbx
 Architecture: all
