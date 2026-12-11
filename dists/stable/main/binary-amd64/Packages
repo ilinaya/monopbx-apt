@@ -1,3 +1,31 @@
+Package: monopbx-branch
+Architecture: all
+Version: 1.1.12~edge.20261210234401.e7d446d
+Priority: optional
+Section: comm
+Maintainer: MonoPbx <apt@monopbx.invalid>
+Installed-Size: 108
+Depends: bash (>= 5), ca-certificates, coreutils, sed, systemd,
+ docker.io (>= 24) | docker-ce (>= 5:24), docker-compose-v2 (>= 2.24) | docker-compose-plugin (>= 2.24)
+Conflicts: monopbx
+Filename: pool/main/m/monopbx-branch/monopbx-branch_1.1.12~edge.20261210234401.e7d446d_all.deb
+Size: 11800
+MD5sum: 5934cb23daf8a0441c2bfba6b320d6f5
+SHA1: b689c4cdeca400be359c8e874cd9a24b4866c993
+SHA256: c89d040f95e95585048c4dd900bf3626c9e7d67d284c1d3bfde9e09a9a81fa50
+SHA512: 29e9f3d7eed935eeb70a7d014239ec2f3b4fb4540784da9849abb0e87ef93897ca58e1279f190ef341f40c11a970a3443cf82d98053563ebbfd645b8c32b5bb4
+Homepage: https://github.com/ilinaya/monopbx-apt
+Description: MonoPbx branch node (site box for a branch office)
+ Keeps a branch office's phones working when its link to the main MonoPbx
+ is down: local registration, internal and emergency calls. Runs as Docker
+ containers under systemd (monopbx-branch.service), on amd64 or arm64
+ (for example a Raspberry Pi 4/5 with a 64-bit OS). After installing, add the
+ node in the console and run
+   sudo monopbx-branch setup
+ which asks for the node's name, id, API key and the box's LAN address.
+ .
+ Images: ghcr.io/ilinaya/monopbx-branch@sha256:d787bed7058cb4e0243aada24790847e432ace051c4e6f9943f1094131feae5a ghcr.io/ilinaya/monopbx-rtpengine@sha256:524a1d37e2e180e7b108dccbef65e9e2e2ea33f8def18f24f4a8e3d3d3d64718
+
 Package: monopbx
 Architecture: all
 Version: 0.1.0~edge.a405fca.3
@@ -23,32 +51,6 @@ Description: MonoPbx business phone system (Docker Compose bundle)
  the stack and print the first-administrator setup link.
  .
  Images: ghcr.io/ilinaya/monopbx:a405fca@sha256:1fd41872175aa81038057d3d9634d8640ccd9f8ea68a25ccb97ad1282e2b7180 ghcr.io/ilinaya/monopbx-media:a405fca@sha256:bb791c746487a3eda991c6619f7b7d97dc812c744eb780368c6eb794a9689bb9 ghcr.io/ilinaya/monopbx-rtpengine:a405fca@sha256:129ed645e212e27844cff13b1097efddd861172c5bda99443ed99d433833d96f
-
-Package: monopbx
-Architecture: all
-Version: 1.0.0~edge.20261121164815.3918fe8
-Priority: optional
-Section: comm
-Maintainer: MonoPbx <apt@monopbx.invalid>
-Installed-Size: 280
-Depends: bash (>= 5), ca-certificates, curl, gnupg, iproute2, tar, gzip, coreutils, sed, gawk | mawk, procps,
- docker.io (>= 24) | docker-ce (>= 5:24), docker-compose-v2 (>= 2.24) | docker-compose-plugin (>= 2.24)
-Suggests: ufw
-Filename: pool/main/m/monopbx/monopbx_1.0.0~edge.20261121164815.3918fe8_all.deb
-Size: 186960
-MD5sum: 91c7f7553df2a8feb72be2b7044af24a
-SHA1: 4eb1e73fdb88430c8538dff617b831befdcedae7
-SHA256: 85047675d23dbfa9d505e60ee2b3379dac616f5656b79ea4019d80a4d9fcd8f1
-SHA512: cd20ebc4966ef3610c902fb440bd3d06de660f04f33594fa146493c4d51e18a15e2e6c21fa033a2869e96eb92659e8c0f5fcbe55aa8fa2baa8047b8932561d62
-Homepage: https://github.com/ilinaya/monopbx-apt
-Description: MonoPbx business phone system (Docker Compose bundle)
- MonoPbx PBX, web console and softphone, run as Docker containers under
- systemd (monopbx.service). After installing, run
-   sudo monopbx setup --domain pbx.example.com --email admin@example.com
- to generate the secrets, get a Let's Encrypt certificate (Caddy), start
- the stack and print the first-administrator setup link.
- .
- Images: ghcr.io/ilinaya/monopbx@sha256:0f6e0bc7653c4e5d0fe09697aab9387aaa4201b2ac8ac51c9c18b1b8aebd0e3f ghcr.io/ilinaya/monopbx-media@sha256:913e13af1bafc3fecbd4d873f7a3831674b5f00113f8dff15ca185c61d851fcd ghcr.io/ilinaya/monopbx-rtpengine@sha256:ae2990f9e3834f7b9470d656cd28c31f532f78415a3b59e0f74591a324af756d ghcr.io/ilinaya/monopbx-updater@sha256:4010f2a54ee14d95054cd70bcb6871e9b231e1962ab32920ad403b9b4c0de61a
 
 Package: monopbx
 Architecture: all
@@ -337,6 +339,33 @@ Description: MonoPbx business phone system (Docker Compose bundle)
  the stack and print the first-administrator setup link.
  .
  Images: ghcr.io/ilinaya/monopbx@sha256:b998547acd2e1ffac20610b5c5d07b39d86389bb836f929174e7195ead37c96f ghcr.io/ilinaya/monopbx-media@sha256:73455d67603da5120b3394cf04efc713c148d1f5ad3746c5df89c6636dda7056 ghcr.io/ilinaya/monopbx-rtpengine@sha256:a1388faa98daa9e5cb1c9a1c26d8738d0945a64ffc49ab643c2341c0e89068f6 ghcr.io/ilinaya/monopbx-updater@sha256:8b0d6ffc074e5da569ee2b68022eb6245c5e4cc2b6c47d2071cda86fa5e3a69f
+
+Package: monopbx
+Architecture: all
+Version: 1.1.12~edge.20261210234401.e7d446d
+Priority: optional
+Section: comm
+Maintainer: MonoPbx <apt@monopbx.invalid>
+Installed-Size: 308
+Depends: bash (>= 5), ca-certificates, curl, gnupg, iproute2, tar, gzip, coreutils, sed, gawk | mawk, procps,
+ docker.io (>= 24) | docker-ce (>= 5:24), docker-compose-v2 (>= 2.24) | docker-compose-plugin (>= 2.24)
+Recommends: qrencode
+Suggests: ufw
+Filename: pool/main/m/monopbx/monopbx_1.1.12~edge.20261210234401.e7d446d_all.deb
+Size: 207140
+MD5sum: 0317f25912e7d38d8e5251ccfac2a368
+SHA1: 275c88b6d3d68176767bab863c8c49a7f5c0a091
+SHA256: 349ab5e917694d55354d690bc50575361bba7f92127b68f4f4c37367def30339
+SHA512: cbe49303887f1f6bf156b36a2b885b2612bb6a5900f8b2ee2545634ed79c62446fd9f3a7052618b0e2f507653e8553769dfef9a04363759611ca41efa4bac88d
+Homepage: https://github.com/ilinaya/monopbx-apt
+Description: MonoPbx business phone system (Docker Compose bundle)
+ MonoPbx PBX, web console and softphone, run as Docker containers under
+ systemd (monopbx.service). After installing, run
+   sudo monopbx setup --domain pbx.example.com --email admin@example.com
+ to generate the secrets, get a Let's Encrypt certificate (Caddy), start
+ the stack and print the first-administrator setup link.
+ .
+ Images: ghcr.io/ilinaya/monopbx@sha256:22b9424789533b73995616802ac033ffb45f08c7644d4c533bf2a48fa71d7c39 ghcr.io/ilinaya/monopbx-media@sha256:484c694b8e35b579042cf9a8504bf6de32e687301655f18ec10944cb80a6b6df ghcr.io/ilinaya/monopbx-rtpengine@sha256:524a1d37e2e180e7b108dccbef65e9e2e2ea33f8def18f24f4a8e3d3d3d64718 ghcr.io/ilinaya/monopbx-updater@sha256:4ecc8f1c6d97dcc406ea217be6648659e7e09d95d3b824517e375c759e48c5f9
 
 Package: monopbx
 Architecture: all
