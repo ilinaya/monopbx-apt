@@ -54,3 +54,31 @@ Description: MonoPbx branch node (site box for a branch office)
  .
  Images: ghcr.io/ilinaya/monopbx-branch@sha256:2469abf396d6a4bc9131eb65ad44e4ad6c209d3dfba16d5af7bae445e3e7cba4 ghcr.io/ilinaya/monopbx-rtpengine@sha256:c9c1ab6a1582dbf912b51621383658692d8d99724865282c7ae55250058593ce
 
+Package: monopbx-branch
+Architecture: all
+Version: 1.1.13~edge.20261215144929.e620a0c
+Priority: optional
+Section: comm
+Maintainer: MonoPbx <apt@monopbx.invalid>
+Installed-Size: 108
+Depends: bash (>= 5), ca-certificates, coreutils, sed, systemd,
+ docker.io (>= 24) | docker-ce (>= 5:24), docker-compose-v2 (>= 2.24) | docker-compose-plugin (>= 2.24)
+Conflicts: monopbx
+Filename: pool/main/m/monopbx-branch/monopbx-branch_1.1.13~edge.20261215144929.e620a0c_all.deb
+Size: 12068
+MD5sum: 902c87aab484b33a5ee673797192ca1f
+SHA1: 4973b007417df6d1e703111941033fb923355cd5
+SHA256: 972838b29d9ec806500ef3bdb312847e1d32ccc51a95247b77459207943e9c84
+SHA512: 9ab0a998d46f175e039803db8e1bb9a8e0b465283fd0d7cd4f33c399b5e88af1321100b35daa0247642fb23b2dc3fee359817888c81367b5f715e1de567532e7
+Homepage: https://github.com/ilinaya/monopbx-apt
+Description: MonoPbx branch node (site box for a branch office)
+ Keeps a branch office's phones working when its link to the main MonoPbx
+ is down: local registration, internal and emergency calls. Runs as Docker
+ containers under systemd (monopbx-branch.service), on amd64 or arm64
+ (for example a Raspberry Pi 4/5 with a 64-bit OS). After installing, add the
+ node in the console and run
+   sudo monopbx-branch setup
+ which asks for the node's name, id, API key and the box's LAN address.
+ .
+ Images: ghcr.io/ilinaya/monopbx-branch@sha256:a52671721f2266214e62ba135dee5e1149867b81fd84c9e2b53a7ff7f7aed8a4 ghcr.io/ilinaya/monopbx-rtpengine@sha256:0ebfa06a6674fbed9ec7960d6ab4779249cd7e60c0bd70df45967dc2e8faa978
+
